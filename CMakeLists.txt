@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE ON)
-project(jbig2_tools LANGUAGES CXX)
+project(jbig2_tools VERSION 3.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -38,6 +38,17 @@ else()
 endif()
 
 if(WIN32)
+    enable_language(RC)
+    set(JBIG2_RC_FILETYPE VFT_DLL)
+    set(JBIG2_RC_DESC "jbig2-tools WIC Codec & C API")
+    set(JBIG2_RC_INTERNAL_NAME "jbig2_wic")
+    set(JBIG2_RC_ORIGINAL_FILENAME "jbig2_wic.dll")
+    configure_file("${CMAKE_SOURCE_DIR}/src/version.rc.in" "${CMAKE_CURRENT_BINARY_DIR}/jbig2_wic_version.rc" @ONLY)
+    set(JBIG2_RC_FILETYPE VFT_APP)
+    set(JBIG2_RC_DESC "jbig2-tools Command-Line Utility")
+    set(JBIG2_RC_INTERNAL_NAME "jbig2-cli")
+    set(JBIG2_RC_ORIGINAL_FILENAME "jbig2-cli.exe")
+    configure_file("${CMAKE_SOURCE_DIR}/src/version.rc.in" "${CMAKE_CURRENT_BINARY_DIR}/jbig2_cli_version.rc" @ONLY)
     add_library(jbig2_wic SHARED
         src/dll_main.cpp
         src/jbig2_c_api.cpp
@@ -45,6 +56,7 @@ if(WIN32)
         src/wic_encoder.cpp
         src/wic_registry.cpp
         src/jbig2_wic.def
+        "${CMAKE_CURRENT_BINARY_DIR}/jbig2_wic_version.rc"
     )
     target_link_libraries(jbig2_wic PRIVATE
         jbig2_core windowscodecs.lib ole32.lib shell32.lib advapi32.lib
@@ -75,3 +87,6 @@ target_link_libraries(encoder_test PRIVATE jbig2_core)
 
 add_executable(jbig2-cli src/jbig2_cli.cpp)
 target_link_libraries(jbig2-cli PRIVATE jbig2_core)
+if(WIN32)
+    target_sources(jbig2-cli PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/jbig2_cli_version.rc")
+endif()
