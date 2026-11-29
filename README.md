@@ -17,6 +17,19 @@ A fast, zero-dependency, cross-platform **JBIG2 (ITU-T T.88)** toolkit for **Win
 - **Linux Shared Library & Thumbnails:** Native `libjbig2.so` (`ctypes`/C API) plus Freedesktop `.thumbnailer` & MIME integration for Nautilus, Thunar, Nemo, and Caja.
 - **Single-File Windows DLL:** Statically linked CRT (`/MT`) — no VC++ Redistributable required.
 
+## Encoding Profiles & C API
+
+All entry points (`jbig2-cli`, Windows WIC encoder, and C API `flags=0`) default to **`balanced`** across single-page, multi-page, and PDF export:
+
+| Profile (`--profile`) | C API Macro | `flags` | Description |
+|---|---|---:|---|
+| **`balanced`** *(default)* | `JBIG2_PROFILE_BALANCED` | `0` | Lossless Symbol + automatic Generic fallback (Global Dict for multi-page/PDF) |
+| **`fast`** | `JBIG2_PROFILE_FAST` | `16` | Lossless Generic only (`JBIG2_FLAG_FAST`) — maximum throughput |
+| **`lossy-safe`** | `JBIG2_PROFILE_LOSSY_SAFE` | `6` | Xerox-safe lossy Symbol coding (`SBREFINE=0`, 4-stage guard) |
+| **`halftone`** | `JBIG2_PROFILE_HALFTONE` | `8` | Lossless 4x4 Halftone + automatic Generic fallback (>64 patterns) |
+
+Optional bit flag `JBIG2_FLAG_AT_TUNING` (`1`) can be ORed with any profile. All three C API encoders (`jbig2_encode_1bpp`, `jbig2_encode_multipage_1bpp`, `jbig2_encode_pdf_1bpp`) accept `int flags`.
+
 ## Benchmarks
 
 | Dataset (Multi-Page) | Orig PNG | `jbig2.exe` Gen (Net) | `jbig2-tools` Gen | `jbig2-tools` Sym | vs. PNG | Speedup vs. `jbig2.exe` |

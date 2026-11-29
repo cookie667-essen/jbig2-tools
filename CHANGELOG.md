@@ -4,6 +4,12 @@ All notable changes to **jbig2-wic** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-11-29
+### Changed
+- **Unified `balanced` Default Everywhere:** Lossless Symbol coding with automatic Generic fallback (1% savings threshold & CCL early-abort) is now the default across `jbig2-cli` (single-page, multi-page, PDF), WIC encoder (`jbig2_wic.dll`), and C API (`flags=0`).
+- **C API (`jbig2_encode_1bpp`):** Added `int flags` parameter before `out_buf`/`out_size` for full profile control on single pages; added `JBIG2_FLAG_FAST` (`16`) and `JBIG2_PROFILE_*` macros (`BALANCED`, `FAST`, `LOSSY_SAFE`, `HALFTONE`, `DEFAULT`).
+- **CLI (`jbig2-cli encode`):** Added `--profile balanced|fast|lossy-safe|halftone` and `--fast`/`--generic` options.
+
 ## [3.0.1] - 2026-11-28
 
 ### Added

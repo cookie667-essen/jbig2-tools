@@ -111,8 +111,9 @@ def compare_check(ref_data: bytes, test_data: bytes, label: str) -> None:
 
 def main() -> int:
     raw0, pg0 = make_test_page(400, 300, 0)
-    gen1 = encode([pg0], 0)
+    gen1 = encode([pg0], 16)
     sym1 = encode([pg0], 2)
+    assert encode([pg0], 0) == sym1, "Single-Page Default (flags=0) nicht balanced"
     compare_check(gen1, gen1, "Single-Page Generic")
     compare_check(gen1, sym1, "Single-Page Symbol vs Generic")
     assert len(sym1) < len(gen1), f"Symbol ({len(sym1)} B) nicht kleiner als Generic ({len(gen1)} B)"
@@ -122,8 +123,9 @@ def main() -> int:
     for i in range(3):
         r, p = make_test_page(400, 300, i)
         raws.append(r); pgs.append(p)
-    mgen = encode(pgs, 0)
+    mgen = encode(pgs, 16)
     msym = encode(pgs, 2)
+    assert encode(pgs, 0) == msym, "Multi-Page Default (flags=0) nicht balanced"
     segs = parse_segments(msym)
     assert any(t == 0 and p == 0 for t, p, _ in segs), f"Kein globales Segment 0 (Page=0): {segs}"
     text_pages = {p for t, p, _ in segs if t == 7}

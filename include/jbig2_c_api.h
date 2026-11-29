@@ -18,6 +18,13 @@ extern "C" {
 #define JBIG2_FLAG_SYMBOL      2
 #define JBIG2_FLAG_LOSSY_SAFE  4
 #define JBIG2_FLAG_HALFTONE    8
+#define JBIG2_FLAG_FAST        16
+
+#define JBIG2_PROFILE_BALANCED   0
+#define JBIG2_PROFILE_FAST       JBIG2_FLAG_FAST
+#define JBIG2_PROFILE_LOSSY_SAFE (JBIG2_FLAG_SYMBOL | JBIG2_FLAG_LOSSY_SAFE)
+#define JBIG2_PROFILE_HALFTONE   JBIG2_FLAG_HALFTONE
+#define JBIG2_PROFILE_DEFAULT    JBIG2_PROFILE_BALANCED
 
 typedef struct Jbig2PageInput {
     const uint8_t* pixels;
@@ -38,7 +45,7 @@ typedef struct Jbig2PdfOutput {
 
 JBIG2_API int  JBIG2_CALL jbig2_encode_1bpp(
     const uint8_t* pixels, uint32_t width, uint32_t height, uint32_t stride,
-    double dpi_x, double dpi_y, uint8_t** out_buf, size_t* out_size);
+    double dpi_x, double dpi_y, int flags, uint8_t** out_buf, size_t* out_size);
 
 JBIG2_API void JBIG2_CALL jbig2_free_buffer(uint8_t* buf);
 

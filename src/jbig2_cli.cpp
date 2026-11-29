@@ -310,7 +310,7 @@ bool WriteThumbnailPng(const std::string& path, const jbig2::Bitmap1bpp& bmp, ui
     return WritePngRaw(path, dw, dh, 8, gray.data(), dw, dw);
 }
 
-constexpr const char* kVersion = "3.0.1";
+constexpr const char* kVersion = "3.1.0";
 
 void PrintUsage() {
     std::cerr
@@ -320,7 +320,12 @@ void PrintUsage() {
         << "  jbig2-cli info <in.jb2|->\n"
         << "  jbig2-cli decode <in.jb2|-> <out.pbm|out.png> [--page N]\n"
         << "  jbig2-cli thumb <in.jb2|-> <out.png> <max_size>\n"
-        << "  jbig2-cli encode [--symbol] [--lossy-safe] [--halftone] [--at] [--dpi N] <in1.pbm|->... -o <out.jb2|out.pdf>\n";
+        << "  jbig2-cli encode [--profile balanced|fast|lossy-safe|halftone] [--fast] [--symbol] [--lossy-safe] [--halftone] [--at] [--dpi N] <in1.pbm|->... -o <out.jb2|out.pdf>\n"
+        << "Profiles (default: balanced, single-page, multi-page & PDF):\n"
+        << "  balanced    Lossless Symbol with automatic Generic fallback (default)\n"
+        << "  fast        Lossless Generic only (maximum speed)\n"
+        << "  lossy-safe  Xerox-safe lossy Symbol coding (SBREFINE=0)\n"
+        << "  halftone    Lossless 4x4 Halftone with automatic Generic fallback\n";
 }
 
 } // namespace
@@ -378,9 +383,11 @@ int main(int argc, char** argv) {
         std::vector<std::string> inputs;
         for (int i = 2; i < argc; ++i) {
             const std::string a = argv[i];
-            if (a == "--symbol") opts.symbol_coding = true;
-            else if (a == "--lossy-safe") { opts.symbol_coding = true; opts.lossy_symbol = true; }
-            else if (a == "--halftone") opts.halftone_coding = true;
+            if (a == "--profile" && i + 1 < argc) { const std::string p = argv[++i]; opts.symbol_coding = false; opts.lossy_symbol = false; opts.halftone_coding = false; if (p == "fast" || p == "generic") {} else if (p == "balanced" || p == "default") { opts.symbol_coding = true; } else if (p == "lossy-safe" || p == "archive") { opts.symbol_coding = true; opts.lossy_symbol = true; } else if (p == "halftone") { opts.halftone_coding = true; } else { std::cerr << "Unknown profile: " << p << "\n"; return 1; } }
+            else if (a == "--fast" || a == "--generic") { opts.symbol_coding = false; opts.lossy_symbol = false; opts.halftone_coding = false; }
+            else if (a == "--symbol") { opts.symbol_coding = true; opts.lossy_symbol = false; opts.halftone_coding = false; }
+            else if (a == "--lossy-safe") { opts.symbol_coding = true; opts.lossy_symbol = true; opts.halftone_coding = false; }
+            else if (a == "--halftone") { opts.symbol_coding = false; opts.lossy_symbol = false; opts.halftone_coding = true; }
             else if (a == "--at") opts.adaptive_templates = true;
             else if (a == "--dpi" && i + 1 < argc) dpi = std::stod(argv[++i]);
             else if ((a == "-o" || a == "--output") && i + 1 < argc) out_path = argv[++i];
