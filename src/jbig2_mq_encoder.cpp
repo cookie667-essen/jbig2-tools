@@ -41,7 +41,7 @@ bool IsFixedT0(int dx, int dy) {
 std::array<AtCoord, 4> TuneAT(const Bitmap1bppView& bmp) {
     if (bmp.width < 32 || bmp.height < 16) return kDefaultAt;
     const uint32_t w = bmp.width, h = bmp.height;
-    const uint32_t rs = std::max<uint32_t>(1, h / 24), cs = std::max<uint32_t>(1, w / 256);
+    const uint32_t rs = std::max<uint32_t>(1, h / 24) | 1u, cs = std::max<uint32_t>(1, w / 256) | 1u;
     struct Cand { AtCoord c; int64_t score; };
     std::vector<Cand> cands; cands.reserve(80);
 

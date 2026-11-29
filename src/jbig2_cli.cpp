@@ -320,12 +320,15 @@ void PrintUsage() {
         << "  jbig2-cli info <in.jb2|->\n"
         << "  jbig2-cli decode <in.jb2|-> <out.pbm|out.png> [--page N]\n"
         << "  jbig2-cli thumb <in.jb2|-> <out.png> <max_size>\n"
-        << "  jbig2-cli encode [--profile balanced|fast|lossy-safe|halftone] [--fast] [--symbol] [--lossy-safe] [--halftone] [--at] [--dpi N] <in1.pbm|->... -o <out.jb2|out.pdf>\n"
+        << "  jbig2-cli encode [--profile balanced|fast|lossy-safe|halftone] [--at] [--dpi N] <in1.pbm|->... -o <out.jb2|out.pdf>\n"
         << "Profiles (default: balanced, single-page, multi-page & PDF):\n"
         << "  balanced    Lossless Symbol with automatic Generic fallback (default)\n"
         << "  fast        Lossless Generic only (maximum speed)\n"
         << "  lossy-safe  Xerox-safe lossy Symbol coding (SBREFINE=0)\n"
-        << "  halftone    Lossless 4x4 Halftone with automatic Generic fallback\n";
+        << "  halftone    Lossless 4x4 Halftone with automatic Generic fallback\n"
+        << "Options:\n"
+        << "  --at        Adaptive Template tuning (best for ordered dither/rasters)\n"
+        << "  --dpi N     Set output resolution in DPI\n";
 }
 
 } // namespace

@@ -53,7 +53,7 @@ for p in files:
     raw_bufs.append(raw)
     page_structs.append(pg)
 
-    gb, gt = encode_pages(ctypes.byref(pg), 1, 0)
+    gb, gt = encode_pages(ctypes.byref(pg), 1, 16)
     sb, st = encode_pages(ctypes.byref(pg), 1, 2)
     chk = verify_roundtrip(sb)
     delta = (len(sb) - len(gb)) / len(gb) * 100.0
@@ -66,7 +66,7 @@ print(f"{'GESAMT (Einzelseiten)':<30} | {tot_g/1024:6.1f} KB | {tot_gt:5.1f}ms |
 
 if len(page_structs) > 1:
     arr = (Page * len(page_structs))(*page_structs)
-    mgb, mgt = encode_pages(arr, len(page_structs), 0)
+    mgb, mgt = encode_pages(arr, len(page_structs), 16)
     msb, mst = encode_pages(arr, len(page_structs), 2)
     mdelta = (len(msb) - len(mgb)) / len(mgb) * 100.0
     print(f"{'MULTI-PAGE (Global-Dict)':<30} | {len(mgb)/1024:6.1f} KB | {mgt:5.1f}ms | {len(msb)/1024:6.1f} KB | {mst:5.1f}ms | {mdelta:+6.1f}% |")

@@ -24,7 +24,7 @@ hdr = (
 print(hdr)
 print("-" * len(hdr))
 
-tot_raw = tot_png = tot_gen = tot_sym = 0.0
+tot_raw = tot_png = tot_gen = tot_sym = 0.0; tot_files = 0
 
 for label, folder in FOLDERS:
     if not folder.exists():
@@ -47,7 +47,7 @@ for label, folder in FOLDERS:
         continue
 
     gen_kb, gen_ms, sym_kb, sym_ms = map(float, m.groups())
-    tot_raw += raw_kb; tot_png += png_kb; tot_gen += gen_kb; tot_sym += sym_kb
+    tot_raw += raw_kb; tot_png += png_kb; tot_gen += gen_kb; tot_sym += sym_kb; tot_files += len(pngs)
 
     print(
         f"{label:<16} | {raw_kb:6.1f} KB | {png_kb:6.1f} KB | "
@@ -57,7 +57,7 @@ for label, folder in FOLDERS:
 
 print("-" * len(hdr))
 print(
-    f"{'GESAMT (107)':<16} | {tot_raw:6.1f} KB | {tot_png:6.1f} KB | "
+    f"{f'GESAMT ({tot_files})':<16} | {tot_raw:6.1f} KB | {tot_png:6.1f} KB | "
     f"{tot_gen:6.1f} KB | {pct(tot_gen, tot_png)} | {tot_sym:6.1f} KB | {pct(tot_sym, tot_png)} | "
     f"{pct(tot_sym, tot_gen)} |"
 )
