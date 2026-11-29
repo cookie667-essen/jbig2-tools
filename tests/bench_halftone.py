@@ -35,7 +35,7 @@ def make_cell_halftone(w: int = 512, h: int = 512) -> Image.Image:
                     px[gx + dx, gy + dy] = 0 if bayer[dy * 4 + dx] < lvl else 1
     return im
 
-files = sorted(Path(r"C:\Users\Marius Koch\Desktop\Dither\corpus100").rglob("*bayer4*.png"))
+files = sorted(Path(r"D:\Marius\Projekte\Corpus100").rglob("*bayer4*.png"))
 items = [(f.name, Image.open(f).convert("1", dither=Image.Dither.NONE)) for f in files]
 items.append(("synth_cell_4x4.png", make_cell_halftone()))
 

@@ -3,12 +3,11 @@ from pathlib import Path
 from PIL import Image
 
 FOLDERS = [
-    ("Test (7 Orig.)",  Path(r"C:\Users\Marius Koch\Desktop\Dither\Test")),
-    ("01_scans (40)",   Path(r"C:\Users\Marius Koch\Desktop\Dither\Corpus100\01_scans")),
-    ("02_text_mixed",   Path(r"C:\Users\Marius Koch\Desktop\Dither\Corpus100\02_text_mixed")),
-    ("03_graphics",     Path(r"C:\Users\Marius Koch\Desktop\Dither\Corpus100\03_graphics")),
-    ("04_photos (15)",  Path(r"C:\Users\Marius Koch\Desktop\Dither\Corpus100\04_photos")),
-    ("05_edgecases",    Path(r"C:\Users\Marius Koch\Desktop\Dither\Corpus100\05_edgecases")),
+    ("01_scans (40)",   Path(r"D:\Marius\Projekte\Corpus100\01_scans")),
+    ("02_text_mixed",   Path(r"D:\Marius\Projekte\Corpus100\02_text_mixed")),
+    ("03_graphics",     Path(r"D:\Marius\Projekte\Corpus100\03_graphics")),
+    ("04_photos (15)",  Path(r"D:\Marius\Projekte\Corpus100\04_photos")),
+    ("05_edgecases",    Path(r"D:\Marius\Projekte\Corpus100\05_edgecases")),
 ]
 
 RE_MP = re.compile(
