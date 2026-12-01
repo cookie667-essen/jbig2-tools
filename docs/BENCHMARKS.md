@@ -97,3 +97,32 @@ Verified on real 300-DPI scans plus external Leptonica & Tesseract test pages (s
 |---|---:|---:|---:|---:|---|
 | `synth_cell_4x4.png` (512x512) | 1,205 B | **217 B** | **-82.0%** | 2.2 ms | 0-bit |
 | `kodim11..15_bayer4.png` (Pixel-Bayer) | 17–46 KB | Auto-Fallback | +0.0% | 7.0–9.8 ms | 0-bit |
+
+---
+
+## v3.1.1: Unified Profiles — Corpus100 (100) & Leptonica (6)
+
+Measured with `jbig2_wic.dll` v3.1.1 (Windows x64 MSVC, `jbig2_encode_1bpp`, single-page 1bpp, warmup applied).
+
+### Corpus100 (100 Images across 5 Categories)
+
+| Category | PNG 1bpp | `fast` (`16`) | `balanced` (`0`) | vs. PNG | `lossy-safe` (`6`) | vs. PNG | `halftone` (`8`) | Time (`f`/`b`/`l`/`h` ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `01_scans` (40) | 418.9 KB | 277.1 KB | 277.1 KB | -33.9% | 277.1 KB | -33.9% | 277.1 KB | 54 / 68 / 60 / 55 |
+| `02_text_mixed` | 245.9 KB | 343.8 KB | 164.1 KB | -33.3% | 160.0 KB | -34.9% | 343.8 KB | 95 / 142 / 144 / 96 |
+| `03_graphics` | 321.5 KB | 77.8 KB | 77.8 KB | -75.8% | 77.8 KB | -75.8% | 77.8 KB | 41 / 47 / 44 / 45 |
+| `04_photos` (15) | 1,964.1 KB | 943.8 KB | 943.8 KB | -51.9% | 943.8 KB | -51.9% | 943.8 KB | 177 / 189 / 188 / 178 |
+| `05_edgecases` | 154.4 KB | 163.9 KB | 153.2 KB | -0.8% | 153.2 KB | -0.8% | 161.4 KB | 29 / 39 / 37 / 41 |
+| **TOTAL (100)** | **3,104.7 KB** | **1,806.5 KB** | **1,616.0 KB** | **-47.9%** | **1,611.9 KB** | **-48.1%** | **1,804.0 KB** | **396 / 485 / 474 / 414** |
+
+### Leptonica Reference Set (`corpus_ext`, 6 Images)
+
+| File | Dimensions | PNG 1bpp | `fast` (`16`) | `balanced` (`0`) | vs. PNG | `lossy-safe` (`6`) | vs. PNG | Time (`f`/`b`/`l` ms) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `eurotext.png` | 1024x800 | 15.6 KB | 6.6 KB | 6.6 KB | -57.7% | 3.5 KB | -77.4% | 1.6 / 2.3 / 2.6 |
+| `feyn-fract.png` | 1080x485 | 18.5 KB | 9.0 KB | 9.0 KB | -51.5% | 5.8 KB | -68.8% | 2.0 / 2.5 / 3.8 |
+| `feyn.png` | 2528x3300 | 181.4 KB | 81.8 KB | 81.8 KB | -54.9% | 46.8 KB | -74.2% | 19.8 / 20.3 / 38.2 |
+| `phototest.png` | 640x480 | 5.6 KB | 2.8 KB | 1.9 KB | -66.3% | 1.3 KB | -76.5% | 0.7 / 1.3 / 1.0 |
+| `rabi.png` | 2528x3300 | 247.2 KB | 126.4 KB | 126.4 KB | -48.9% | 93.3 KB | -62.3% | 26.3 / 26.6 / 44.4 |
+| `w91frag.png` | 844x628 | 25.8 KB | 18.3 KB | 18.3 KB | -29.0% | 18.3 KB | -29.0% | 3.2 / 3.6 / 3.3 |
+| **TOTAL (6)** | — | **494.1 KB** | **244.8 KB** | **243.9 KB** | **-50.6%** | **169.0 KB** | **-65.8%** | **53.7 / 56.7 / 93.4** |

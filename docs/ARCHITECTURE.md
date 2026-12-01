@@ -51,3 +51,25 @@ Instead of allocating a full-frame `uint32_t` label array (~35 MB per 300 DPI pa
 
 For every active page `i`, the encoder compares `gen_size = gen_payloads[i].size()` against `sym_page_cost = text_payloads[i].size() + 12 + res_payloads[i].size()`.
 Symbol coding is only selected for page `i` if `sym_page_cost + gen_size / 100 < gen_size` (**>= 1% net saving**). Segment 0 is emitted only if the sum of per-page savings exceeds `dict_payload.size() + 12`. Otherwise, the encoder falls back cleanly to the already-computed generic payload.
+
+---
+
+## 5. Encoding Profiles & C API (v3.1.1)
+
+All entry points (`jbig2-cli`, WIC encoder, and C API) share four unified profiles resolved centrally via `OptionsFromFlags(int flags)` in `src/jbig2_c_api.cpp`:
+
+| Profile | `flags` | Behavior |
+|---|---:|---|
+| `balanced` *(default)* | `0` | Lossless symbol coding + automatic per-page Generic fallback (global cross-page dict for multi-page/PDF) |
+| `fast` | `16` (`JBIG2_FLAG_FAST`) | Pure lossless Generic coding (fastest path) |
+| `lossy-safe` | `6` | Xerox-safe lossy symbol coding (`SBREFINE=0`, 0 structural 2x2 error blocks) |
+| `halftone` | `8` | Lossless 4x4 halftone coding (Segments 16 & 23) with Generic fallback |
+
+Optional bit `1` (`--at`) enables Adaptive Template tuning as explicit opt-in (off by default to avoid regression on error-diffused photos). Since `v3.1.0`, `jbig2_encode_1bpp` accepts the same `int flags` parameter as `jbig2_encode_multipage_1bpp` and `jbig2_encode_pdf_1bpp`.
+
+## 6. Repository Layout (v3.1.1)
+
+- `include/`: Public headers (`jbig2_core.h`, `jbig2_c_api.h`, `wic_guids.h`).
+- `src/`: Core decoder/encoder (`jbig2_core.cpp`, `jbig2_file_parser.*`, `jbig2_mq_encoder.cpp`, `jbig2_symbol_encoder.cpp`, `jbig2_halftone_encoder.cpp`), C API (`jbig2_c_api.cpp`), CLI (`jbig2_cli.cpp`), Windows WIC codec (`dll_main.cpp`, `wic_decoder.cpp`, `wic_encoder.cpp`, `wic_registry.cpp`, `jbig2_wic.def`), and Windows `VS_VERSION_INFO` template (`version.rc.in`).
+- `linux/` & `scripts/`: Debian packaging (`build-deb.sh`), Linux MIME/thumbnailer install, and Windows WIC install/uninstall PowerShell scripts.
+- `tests/`: C++ unit/WIC tests (`core_test.cpp`, `encoder_test.cpp`, `wic_*_test.cpp`) and Python self-tests/benchmarks (`ci_selftest.py`, `bench_*.py`, `inspect_segments.py`).

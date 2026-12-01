@@ -32,16 +32,17 @@ Optional bit flag `JBIG2_FLAG_AT_TUNING` (`1`) can be ORed with any profile. All
 
 ## Benchmarks
 
-| Dataset (Multi-Page) | Orig PNG | `jbig2.exe` Gen (Net) | `jbig2-tools` Gen | `jbig2-tools` Sym | vs. PNG | Speedup vs. `jbig2.exe` |
-|---|---:|---:|---:|---:|---:|---:|
-| **7 Real-World Scans** | 1,390.7 KB | 669.5 KB (463.5 ms) | 669.5 KB (37.8 ms) | **646.6 KB** (97.6 ms) | **-53.5%** | **12.3x** Gen / **4.7x** Sym |
-| **107-File Corpus** | 4,495.4 KB | 2,475.9 KB\* (2,013.1 ms) | 2,473.8 KB (126.0 ms) | **2,262.4 KB** (305.0 ms) | **-49.7%** | **16.0x** Gen / **6.6x** Sym |
+Measured with **`jbig2-tools` v3.1.1** (Windows x64 MSVC, single-page 1bpp via `jbig2_encode_1bpp`, 0-bit diff verified on all lossless profiles):
 
-\* `jbig2.exe` (`jbig2enc`) fed uncompressed P4 PBM from OS cache (6.8 ms/call process spawn subtracted). It passes 106/107 files (crashes with `rc=3` on `1x1` black) and its lossless symbol mode (`-s -r`) is broken/disabled upstream. `jbig2-tools` passes **107/107** with **0-bit diff**. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the full breakdown.
+| Dataset | Orig PNG | `fast` (`flags=16`) | `balanced` (Default) | vs. PNG | `lossy-safe` (`flags=6`) | vs. PNG | Time (`f`/`b`/`l`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Corpus100** (100 files, 5 categories) | 3,104.7 KB | 1,806.5 KB | **1,616.0 KB** | **-47.9%** | **1,611.9 KB** | **-48.1%** | 396 / 485 / 474 ms |
+| **Leptonica** (`corpus_ext`, 6 scans) | 494.1 KB | 244.8 KB | **243.9 KB** | **-50.6%** | **169.0 KB** | **-65.8%** | 54 / 57 / 93 ms |
+| **Combined (106 files)** | **3,598.8 KB** | **2,051.3 KB** | **1,859.9 KB** | **-48.3%** | **1,780.9 KB** | **-50.5%** | **450 / 542 / 567 ms** |
 
-**LossySafe (`flags=6`):** Cuts the 7-page scan set further to **606.0 KB** (-56.4% vs. PNG / -9.5% vs. Generic in 137.2 ms) and achieves **-25% to -51% vs. Generic** on external 200-300 DPI Leptonica/Tesseract scans with **0** 2x2 structural error blocks.
-
-**PDF Export & Halftone (`flags=8`):** Zero-copy `jbig2_encode_pdf_1bpp` encodes the 7-page 300-DPI scan set in **~100–120 ms** (browser-verified in Chrome/Edge). Lossless 4x4 Halftone coding achieves **-82.0% vs. Generic** (1,205 B -> 217 B in 2.2 ms) on periodic 4x4 cell halftones while falling back cleanly to Generic in 7–10 ms on non-periodic Bayer photos.
+- **`balanced` (default):** Lossless symbol coding with automatic per-page Generic fallback — halves clean text/mixed docs (`02_text_mixed`: 343.8 -> 164.1 KB, **-52.3%**) with **0% regression** on scans, graphics, and photos.
+- **`lossy-safe` (`flags=6`):** Xerox-safe symbol coding (`SBREFINE=0`, 0 structural 2x2 error blocks) — reaches **-65.8% vs. PNG** across the 6 Leptonica scans (up to **-77.4%** on `eurotext.png`).
+- **Multi-page & PDF Export:** Zero-copy `jbig2_encode_pdf_1bpp` shares a cross-page global symbol dictionary (`/JBIG2Globals`) and encodes a 7-page 300-DPI scan set in ~100-120 ms. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the full breakdown (incl. `jbig2enc` comparison & `halftone`).
 
 ## Installation (Windows x64)
 Run PowerShell **as Administrator**:
@@ -79,7 +80,7 @@ JBIG2_BUILD_DIR=build python3 tests/ci_selftest.py
 ## Documentation
 
 - [Architecture & Encoding Pipeline](docs/ARCHITECTURE.md) — MQ coder, Run-Length 4-CCL, GRRD T1 refinement, std::jthread overlap
-- [Benchmarks](docs/BENCHMARKS.md) — Progression (v2.1 to v3.0+) and 107-file multi-category corpus (-49.7% vs. PNG, 0-bit diff)
+- [Benchmarks](docs/BENCHMARKS.md) — Progression (v2.1 to v3.1.1), Corpus100 & Leptonica benchmarks (-48.3% lossless / -50.5% lossy-safe vs. PNG)
 - [Changelog](CHANGELOG.md) — Release history
 
 ## License
