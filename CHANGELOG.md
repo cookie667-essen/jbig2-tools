@@ -4,6 +4,18 @@ All notable changes to **jbig2-wic** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.1] - 2026-12-01
+
+### Added
+- Embedded Windows `VS_VERSION_INFO` version resources (`src/version.rc.in`) in `jbig2_wic.dll` and `jbig2-cli.exe`.
+
+### Changed
+- Simplified `jbig2-cli --help` output around `--profile` (legacy single flags remain as silent aliases).
+- Updated `Corpus100` benchmark scripts (`bench_symbol.py`, `bench_vs_orig.py`, `bench_halftone.py`) for `v3.1.0` flags.
+
+### Fixed
+- Fixed phase aliasing in `TuneAT` sampling strides by enforcing odd row/column steps.
+
 ## [3.1.0] - 2026-11-29
 ### Changed
 - **Unified `balanced` Default Everywhere:** Lossless Symbol coding with automatic Generic fallback (1% savings threshold & CCL early-abort) is now the default across `jbig2-cli` (single-page, multi-page, PDF), WIC encoder (`jbig2_wic.dll`), and C API (`flags=0`).

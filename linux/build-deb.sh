@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="${1:-3.1.0}"
+VERSION="${1:-3.1.1}"
 BUILD_DIR="${2:-build}"
 OUT_DIR="${3:-.}"
 ARCH="$(dpkg --print-architecture)"
